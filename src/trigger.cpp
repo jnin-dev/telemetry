@@ -11,6 +11,12 @@
 #include "utils/transform.hpp"
 
 #include <phosphor-logging/log.hpp>
+#include <xyz/openbmc_project/Object/Delete/common.hpp>
+#include <xyz/openbmc_project/Telemetry/Trigger/common.hpp>
+
+using ObjectDelete = sdbusplus::common::xyz::openbmc_project::object::Delete;
+using TelemetryTrigger =
+    sdbusplus::common::xyz::openbmc_project::telemetry::Trigger;
 
 Trigger::Trigger(
     boost::asio::io_context& ioc,

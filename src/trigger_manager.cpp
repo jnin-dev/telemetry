@@ -9,8 +9,12 @@
 #include "utils/tstring.hpp"
 
 #include <phosphor-logging/log.hpp>
+#include <xyz/openbmc_project/Telemetry/TriggerManager/common.hpp>
 
 #include <unordered_set>
+
+using TelemetryTriggerManager =
+    sdbusplus::common::xyz::openbmc_project::telemetry::TriggerManager;
 
 TriggerManager::TriggerManager(
     std::unique_ptr<interfaces::TriggerFactory> triggerFactoryIn,

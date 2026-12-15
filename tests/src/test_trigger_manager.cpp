@@ -12,7 +12,7 @@
 #include "utils/transform.hpp"
 
 using namespace testing;
-using sdbusplus::message::object_path;
+using sdbusplus::object_path;
 using namespace std::literals::string_literals;
 
 class TestTriggerManager : public Test

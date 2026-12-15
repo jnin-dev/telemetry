@@ -13,10 +13,17 @@
 
 #include <phosphor-logging/log.hpp>
 #include <sdbusplus/vtable.hpp>
+#include <xyz/openbmc_project/Object/Delete/common.hpp>
+#include <xyz/openbmc_project/Telemetry/Report/common.hpp>
 
 #include <limits>
 #include <numeric>
 #include <optional>
+
+using TelemetryReport =
+    sdbusplus::common::xyz::openbmc_project::telemetry::Report;
+
+using ObjectDelete = sdbusplus::common::xyz::openbmc_project::object::Delete;
 
 Report::Report(
     boost::asio::io_context& ioc,
@@ -357,7 +364,7 @@ std::shared_ptr<sdbusplus::asio::dbus_interface> Report::makeReportInterface(
         },
         [this](const auto&) { return utils::enumToString(reportUpdates); });
     dbusIface->register_property_r(
-        "Triggers", std::vector<sdbusplus::message::object_path>{},
+        "Triggers", std::vector<sdbusplus::object_path>{},
         sdbusplus::vtable::property_::emits_change, [this](const auto&) {
             return utils::transform<std::vector>(
                 triggerIds, [](const auto& triggerId) {

@@ -10,10 +10,17 @@
 #include <phosphor-logging/log.hpp>
 #include <sdbusplus/exception.hpp>
 #include <sdbusplus/unpack_properties.hpp>
+#include <xyz/openbmc_project/Telemetry/Report/common.hpp>
+#include <xyz/openbmc_project/Telemetry/ReportManager/common.hpp>
 
 #include <optional>
 #include <stdexcept>
 #include <system_error>
+
+using TelemetryReport =
+    sdbusplus::common::xyz::openbmc_project::telemetry::Report;
+using TelemetryReportManager =
+    sdbusplus::common::xyz::openbmc_project::telemetry::ReportManager;
 
 ReportManager::ReportManager(
     std::unique_ptr<interfaces::ReportFactory> reportFactoryIn,
